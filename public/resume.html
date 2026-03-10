@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suraj Sasane – Resume</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:      #0969da;
+      --blue-dark: #0a3069;
+      --blue-lt:   #54aeff;
+      --accent:    #1f6feb;
+      --green:     #1a7f37;
+      --green-bg:  #dafbe1;
+      --body:      #1f2328;
+      --muted:     #57606a;
+      --light:     #8b949e;
+      --border:    #d0d7de;
+      --bg-page:   #f6f8fa;
+      --bg-card:   #ffffff;
+      --header-bg: #0d1117;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--body);
+      font-size: 13px;
+      line-height: 1.6;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ─── Top action bar ─── */
+    .action-bar {
+      background: var(--header-bg);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .action-bar-left { display: flex; align-items: center; gap: 10px; }
+    .action-bar-dot { width: 8px; height: 8px; border-radius: 50%; background: #22a3f4; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+    .action-bar span { color: #8b949e; font-size: 12px; font-family: 'JetBrains Mono', monospace; }
+    .btn-dl {
+      background: #0969da;
+      color: #fff;
+      border: none;
+      padding: 7px 20px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background .2s;
+    }
+    .btn-dl:hover { background: #1f6feb; }
+
+    /* ─── Page ─── */
+    .page {
+      max-width: 860px;
+      margin: 20px auto 40px;
+      background: var(--bg-card);
+      border-radius: 12px;
+      box-shadow: 0 4px 32px rgba(0,0,0,.12);
+      overflow: hidden;
+    }
+
+    /* ─── Header ─── */
+    .resume-header {
+      background: var(--header-bg);
+      padding: 36px 44px 30px;
+      position: relative;
+      overflow: hidden;
+    }
+    .resume-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #22a3f4, #8b5cf6, #22a3f4);
+      background-size: 200%;
+      animation: shimmer 4s linear infinite;
+    }
+    @keyframes shimmer { 0%{background-position:0%} 100%{background-position:200%} }
+
+    .header-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .header-name h1 {
+      font-size: 32px;
+      font-weight: 800;
+      color: #f0f6fc;
+      letter-spacing: -.5px;
+      line-height: 1.1;
+    }
+    .header-name h1 em { color: #54aeff; font-style: normal; }
+    .header-name .title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #54aeff;
+      margin-top: 6px;
+      letter-spacing: .3px;
+    }
+    .header-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(26,127,55,.15);
+      border: 1px solid rgba(26,127,55,.4);
+      color: #3fb950;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 20px;
+      white-space: nowrap;
+      margin-top: 4px;
+    }
+    .header-badge::before { content: '●'; font-size: 8px; animation: pulse 1.5s infinite; }
+
+    .contact-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 20px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+    .contact-strip a, .contact-strip span {
+      font-size: 11.5px;
+      color: #8b949e;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .contact-strip a:hover { color: #54aeff; }
+    .ci { font-size: 13px; }
+
+    /* ─── Body grid ─── */
+    .body { display: grid; grid-template-columns: 1fr 250px; }
+
+    /* ─── Main ─── */
+    .main { padding: 30px 36px; border-right: 1px solid var(--border); }
+
+    /* ─── Sidebar ─── */
+    .sidebar { padding: 30px 24px; background: #f6f8fa; }
+
+    /* ─── Section ─── */
+    .section { margin-bottom: 28px; }
+    .section:last-child { margin-bottom: 0; }
+
+    .sec-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .sec-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, #d0d7de, transparent);
+    }
+
+    /* ─── Summary ─── */
+    .summary-text {
+      font-size: 12.5px;
+      color: #3d444d;
+      line-height: 1.7;
+      padding: 12px 14px;
+      background: #f6f8fa;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+    }
+
+    /* ─── Experience ─── */
+    .exp-block { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px dashed #eaeef2; }
+    .exp-block:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+    .exp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 3px; }
+    .exp-role { font-size: 14px; font-weight: 700; color: var(--body); }
+    .badge-current {
+      font-size: 9.5px; font-weight: 700;
+      background: var(--green-bg); color: var(--green);
+      border: 1px solid #a7f3c7;
+      padding: 2px 8px; border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .exp-company {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 2px;
+    }
+    .exp-company-name { font-size: 12px; font-weight: 600; color: var(--accent); }
+    .exp-meta { font-size: 10.5px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+
+    .exp-desc { font-size: 12px; color: #3d444d; margin: 6px 0 8px; line-height: 1.65; }
+
+    ul.blist { list-style: none; padding: 0; margin: 0; }
+    ul.blist li {
+      font-size: 11.5px; color: var(--muted);
+      padding: 2px 0 2px 14px;
+      position: relative; line-height: 1.55;
+    }
+    ul.blist li::before { content:'›'; position:absolute; left:0; color:var(--accent); font-weight:700; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 9px; }
+    .tag {
+      font-size: 10px; font-family: 'JetBrains Mono', monospace;
+      background: #eef4ff; color: var(--blue-dark);
+      border: 1px solid #c8def8;
+      padding: 1.5px 7px; border-radius: 4px;
+    }
+
+    /* ─── Projects ─── */
+    .proj-block { margin-bottom: 13px; }
+    .proj-block:last-child { margin-bottom: 0; }
+    .proj-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 2px; }
+    .proj-name { font-size: 12.5px; font-weight: 700; color: var(--body); }
+    .proj-stack { font-size: 10px; color: var(--light); font-family: 'JetBrains Mono', monospace; }
+    .proj-desc { font-size: 11.5px; color: var(--muted); line-height: 1.6; margin-bottom: 4px; }
+
+    /* ─── Sidebar blocks ─── */
+    .sk-group { margin-bottom: 15px; }
+    .sk-group:last-child { margin-bottom: 0; }
+    .sk-cat {
+      font-size: 9px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px;
+      color: var(--light); margin-bottom: 6px;
+    }
+    .sk-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+    .sk-pill {
+      font-size: 11px;
+      background: #fff; border: 1px solid var(--border);
+      color: var(--body); padding: 2px 9px; border-radius: 20px;
+    }
+
+    .ct-item { margin-bottom: 9px; }
+    .ct-item:last-child { margin-bottom: 0; }
+    .ct-label { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--light); margin-bottom: 2px; }
+    .ct-value { font-size: 11.5px; color: var(--body); }
+    .ct-value a { color: var(--accent); text-decoration: none; word-break: break-all; }
+    .ct-value a:hover { text-decoration: underline; }
+
+    .hi-item { display: flex; align-items: flex-start; gap: 7px; margin-bottom: 7px; font-size: 11.5px; color: var(--muted); }
+    .hi-item::before { content: '✓'; color: var(--green); font-weight: 700; font-size: 11px; flex-shrink: 0; margin-top: 1px; }
+
+    .lang-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 11.5px; }
+    .lang-name { color: var(--body); font-weight: 500; }
+    .lang-level { color: var(--light); font-size: 10.5px; }
+
+    /* ─── Print ─── */
+    @media print {
+      body { background: #fff; font-size: 12px; }
+      .action-bar { display: none !important; }
+      .page { margin: 0; border-radius: 0; box-shadow: none; max-width: 100%; }
+      .resume-header::after { display: none; }
+      a { color: inherit !important; text-decoration: none !important; }
+      .body { grid-template-columns: 1fr 230px; }
+      .exp-block { break-inside: avoid; }
+      .proj-block { break-inside: avoid; }
+    }
+
+    @media (max-width: 640px) {
+      .body { grid-template-columns: 1fr; }
+      .sidebar { border-top: 1px solid var(--border); }
+      .resume-header { padding: 24px 20px 20px; }
+      .main { padding: 20px; }
+      .header-top { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Action bar -->
+  <div class="action-bar">
+    <div class="action-bar-left">
+      <div class="action-bar-dot"></div>
+      <span>suraj-sasane-resume.pdf</span>
+    </div>
+    <button class="btn-dl" onclick="window.print()">
+      ⬇ &nbsp;Download PDF
+    </button>
+  </div>
+
+  <div class="page">
+
+    <!-- ══ HEADER ══ -->
+    <div class="resume-header">
+      <div class="header-top">
+        <div class="header-name">
+          <h1><em>Suraj</em> Sasane</h1>
+          <div class="title">Python Automation Engineer &nbsp;·&nbsp; Data Analyst &nbsp;·&nbsp; Automation Testing Specialist</div>
+        </div>
+        <div class="header-badge">Available for Hire</div>
+      </div>
+      <div class="contact-strip">
+        <a href="mailto:surajsasane8581@gmail.com"><span class="ci">✉</span> surajsasane8581@gmail.com</a>
+        <a href="https://www.linkedin.com/in/suraj-sasane" target="_blank"><span class="ci">in</span> linkedin.com/in/suraj-sasane</a>
+        <a href="https://github.com/9398151083" target="_blank"><span class="ci">⌥</span> github.com/9398151083</a>
+        <a href="tel:+919325490911"><span class="ci">📞</span> +91 93254 90911</a>
+        <span><span class="ci">📍</span> India &nbsp;·&nbsp; Remote</span>
+      </div>
+    </div>
+
+    <div class="body">
+
+      <!-- ══ MAIN ══ -->
+      <div class="main">
+
+        <!-- Summary -->
+        <div class="section">
+          <div class="sec-label">Professional Summary</div>
+          <div class="summary-text">
+            Python Automation Engineer and Data Analyst with hands-on professional experience building automation-driven data systems,
+            ETL pipelines, web automation bots, and workflow automation tools. Currently working remotely at
+            <strong>Trailytics Global Services</strong> — promoted from Intern to Analyst based on technical performance.
+            Specialised in Selenium, Pandas, and SQL-based automation that eliminates manual work and scales business operations.
+          </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="section">
+          <div class="sec-label">Professional Experience</div>
+
+          <!-- Job 1 -->
+          <div class="exp-block">
+            <div class="exp-head">
+              <span class="exp-role">Remote Data Analyst</span>
+              <span class="badge-current">Current</span>
+            </div>
+            <div class="exp-company">
+              <span class="exp-company-name">Trailytics Global Services</span>
+              <span class="exp-meta">Oct 2024 – Present &nbsp;·&nbsp; Remote, India</span>
+            </div>
+            <p class="exp-desc">
+              Promoted to Data Analyst based on performance and technical contributions during internship. Leads automation-driven
+              data systems, analytics workflows, and large-scale data processing pipelines for the organisation.
+            </p>
+            <ul class="blist">
+              <li>Built Python automation scripts to process and analyse high-volume datasets at scale</li>
+              <li>Designed end-to-end ETL pipelines for data cleaning, transformation, and database loading</li>
+              <li>Improved database performance with optimised SQL queries and high-speed batch inserts</li>
+              <li>Developed data dashboards and performance reports to support business decision-making</li>
+              <li>Automated manual workflows, significantly increasing team operational efficiency</li>
+              <li>Collaborated remotely with cross-functional teams to deliver reliable analytics solutions</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">SQL</span>
+              <span class="tag">MySQL</span><span class="tag">Automation Scripts</span><span class="tag">ETL</span><span class="tag">Data Processing</span>
+            </div>
+          </div>
+
+          <!-- Job 2 -->
+          <div class="exp-block">
+            <div class="exp-head">
+              <span class="exp-role">Remote Data Analyst Intern</span>
+            </div>
+            <div class="exp-company">
+              <span class="exp-company-name">Trailytics Global Services</span>
+              <span class="exp-meta">Mar 2024 – Oct 2024 &nbsp;·&nbsp; Remote, India</span>
+            </div>
+            <p class="exp-desc">
+              Worked remotely on data processing, automation, and performance analysis. Assisted in handling large datasets,
+              building automated Python workflows, and improving data accuracy for business reporting systems.
+            </p>
+            <ul class="blist">
+              <li>Processed and cleaned large-scale datasets using Python and Pandas</li>
+              <li>Automated repetitive data tasks, reducing manual processing time significantly</li>
+              <li>Generated analytical reports to inform business decision-making</li>
+              <li>Worked with SQL databases for structured data storage and retrieval</li>
+              <li>Optimised data pipelines for faster, more efficient processing</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">SQL</span><span class="tag">Data Processing</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Projects -->
+        <div class="section">
+          <div class="sec-label">Key Projects</div>
+
+          <div class="proj-block">
+            <div class="proj-head">
+              <span class="proj-name">E-commerce Ads Automation System</span>
+              <span class="proj-stack">Python · Pandas · React</span>
+            </div>
+            <p class="proj-desc">Rule-based automation engine that adjusts ad budgets, optimises ROAS/CPA, and monitors campaign performance across Amazon Ads, Flipkart Ads, and Meta Ads — replacing hours of manual campaign management.</p>
+          </div>
+
+          <div class="proj-block">
+            <div class="proj-head">
+              <span class="proj-name">Large Dataset Processing Pipeline</span>
+              <span class="proj-stack">Python · Pandas · MySQL</span>
+            </div>
+            <p class="proj-desc">High-performance ETL pipeline for cleaning, transforming, and batch-inserting millions of records into MySQL databases with optimised performance and error tracking.</p>
+          </div>
+
+          <div class="proj-block">
+            <div class="proj-head">
+              <span class="proj-name">Employee Knowledge &amp; Task Management System</span>
+              <span class="proj-stack">React · Node.js · Express · SQLite</span>
+            </div>
+            <p class="proj-desc">Full-stack internal tool with Excel-like editable dashboard for managing brand info, credentials, automation scripts, and task remarks. Includes secure login, video guide integration, and unlimited dynamic row management to ensure team task continuity.</p>
+          </div>
+
+          <div class="proj-block">
+            <div class="proj-head">
+              <span class="proj-name">Automated Job Search Workflow</span>
+              <span class="proj-stack">Python · n8n · API Integration</span>
+            </div>
+            <p class="proj-desc">n8n-orchestrated workflow that collects, filters, and deduplicates job listings from multiple APIs and delivers scheduled automated reports — fully hands-free.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ══ SIDEBAR ══ -->
+      <div class="sidebar">
+
+        <!-- Skills -->
+        <div class="section">
+          <div class="sec-label">Technical Skills</div>
+
+          <div class="sk-group">
+            <div class="sk-cat">Programming</div>
+            <div class="sk-pills">
+              <span class="sk-pill">Python</span>
+              <span class="sk-pill">SQL</span>
+              <span class="sk-pill">JavaScript</span>
+            </div>
+          </div>
+
+          <div class="sk-group">
+            <div class="sk-cat">Automation</div>
+            <div class="sk-pills">
+              <span class="sk-pill">Selenium WebDriver</span>
+              <span class="sk-pill">Automation Testing</span>
+              <span class="sk-pill">Web Scraping</span>
+              <span class="sk-pill">Shadow DOM</span>
+              <span class="sk-pill">Browser Automation</span>
+            </div>
+          </div>
+
+          <div class="sk-group">
+            <div class="sk-cat">Data & Processing</div>
+            <div class="sk-pills">
+              <span class="sk-pill">Pandas</span>
+              <span class="sk-pill">Data Cleaning</span>
+              <span class="sk-pill">ETL Pipelines</span>
+              <span class="sk-pill">Batch Processing</span>
+              <span class="sk-pill">Data Transformation</span>
+            </div>
+          </div>
+
+          <div class="sk-group">
+            <div class="sk-cat">Tools & Platforms</div>
+            <div class="sk-pills">
+              <span class="sk-pill">MySQL</span>
+              <span class="sk-pill">n8n</span>
+              <span class="sk-pill">Git & GitHub</span>
+              <span class="sk-pill">API Integration</span>
+              <span class="sk-pill">React</span>
+              <span class="sk-pill">Node.js</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="section">
+          <div class="sec-label">Contact</div>
+          <div class="ct-item">
+            <div class="ct-label">Email</div>
+            <div class="ct-value"><a href="mailto:surajsasane8581@gmail.com">surajsasane8581@gmail.com</a></div>
+          </div>
+          <div class="ct-item">
+            <div class="ct-label">LinkedIn</div>
+            <div class="ct-value"><a href="https://www.linkedin.com/in/suraj-sasane" target="_blank">linkedin.com/in/suraj-sasane</a></div>
+          </div>
+          <div class="ct-item">
+            <div class="ct-label">GitHub</div>
+            <div class="ct-value"><a href="https://github.com/9398151083" target="_blank">github.com/9398151083</a></div>
+          </div>
+          <div class="ct-item">
+            <div class="ct-label">Phone</div>
+            <div class="ct-value"><a href="tel:+919325490911">+91 93254 90911</a></div>
+          </div>
+          <div class="ct-item">
+            <div class="ct-label">Location</div>
+            <div class="ct-value">India &nbsp;·&nbsp; Open to Remote</div>
+          </div>
+        </div>
+
+        <!-- Highlights -->
+        <div class="section">
+          <div class="sec-label">Highlights</div>
+          <div class="hi-item">Promoted Intern → Analyst at Trailytics</div>
+          <div class="hi-item">2+ years professional experience</div>
+          <div class="hi-item">6 real-world projects delivered</div>
+          <div class="hi-item">Python & Selenium specialist</div>
+          <div class="hi-item">Full-stack automation capability</div>
+          <div class="hi-item">Available immediately · Remote-first</div>
+        </div>
+
+        <!-- Languages -->
+        <div class="section">
+          <div class="sec-label">Languages</div>
+          <div class="lang-row"><span class="lang-name">English</span><span class="lang-level">Professional</span></div>
+          <div class="lang-row"><span class="lang-name">Hindi</span><span class="lang-level">Native</span></div>
+          <div class="lang-row"><span class="lang-name">Marathi</span><span class="lang-level">Native</span></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
